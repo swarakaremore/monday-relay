@@ -1,0 +1,55 @@
+/* Shared theme (loaded last): white surfaces, navy text, muted blue accents, sans-serif headings, pill buttons.
+   The landing page keeps its own editorial styling under .lp. */
+:root {
+  --color-bg: #ffffff;
+  --color-surface: #f5f8fc;
+  --color-line: #e1e8f0;
+  --color-ink: #122D46;
+  --color-ink-soft: #5B6B7B;
+  --color-nav: #122D46;
+  --color-accent: #2F5C9E;
+  --color-accent-strong: #244B83;
+  --color-accent-wash: #E7EFFB;
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+}
+body { background: var(--color-bg); }
+
+/* Interface headings stay in the original sans-serif (Inter). The serif is only used on the landing page. */
+
+/* Buttons: pill, navy primary */
+.btn { border-radius: 999px; font-weight: 500; }
+.btn--primary { background: #122D46; border-color: #122D46; }
+.btn--primary:hover:not(:disabled) { background: #1c4163; }
+.btn--ghost { border-color: #c9d2dc; }
+.btn--ghost:hover { background: rgba(18,45,70,.04); border-color: #122D46; }
+.btn--danger { border-radius: 999px; }
+
+/* Inputs */
+.field input, .field select, .field textarea { background: var(--surface); border-color: #d6dee8; border-radius: 8px; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: #6F8FC5; box-shadow: 0 0 0 3px rgba(111,143,197,.2); }
+
+/* Header and top bar on ivory */
+.site-header { background: var(--surface); }
+.ws__top { background: var(--surface); }
+.ws__content, .ws__main { background: var(--color-bg); }
+.site-footer { background: transparent; }
+
+/* Panels and cards: white on ivory, hairline border, calm radius */
+.dpanel, .statstrip, .card, .ev-card, .club-card { border-color: var(--color-line); }
+.dpanel__head h2 { font-size: .92rem; }
+.tabs, .page-tabs { border-bottom-color: var(--color-line); }
+.site-header .btn { border-radius: 999px; }
+
+/* Surfaces that sit on the ivory page are white, so they lift off it */
+.auth__panel, .stats div, .panel, .event-card, .rows, .data-table-wrap, .board__card, .empty, .switcher__menu, .pop__panel, .seg button { background: var(--surface); }
+.auth { background: var(--color-surface); }
+.auth__panel { box-shadow: 0 24px 48px -28px rgba(18,45,70,.25); }
+.empty { border-radius: 12px; }
+
+/* Restrained status colours: muted amber and red instead of bright yellow */
+:root { --color-warn: #8A6A1F; --color-warn-wash: #F5EEDC; }
+.pill--danger, .text-danger { background: #FBECEA; color: #B4443F; }
+.text-danger { background: none; }
+.board__card.is-overdue { border-left-color: #B4443F; }

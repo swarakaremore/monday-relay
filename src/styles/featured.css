@@ -1,0 +1,47 @@
+/* Featured events carousel (public Events page): one full 16:7 slide at a time, inside the page container. */
+.feat { display: grid; gap: var(--space-3); width: 100%; min-width: 0; }
+.feat__viewport { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--color-line); background: #0F2740; }
+.feat__track { list-style: none; margin: 0; padding: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+.feat__track::-webkit-scrollbar { display: none; }
+.feat__slide { position: relative; flex: 0 0 100%; min-width: 0; aspect-ratio: 16 / 7; max-height: 400px; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; isolation: isolate; }
+.feat__media { position: absolute; inset: 0; }
+.feat__media img.cover { display: block; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
+/* No poster yet: plain branded fallback in the club's colour, no big letters or patterns */
+.feat__media .cover--fallback { width: 100%; height: 100%; aspect-ratio: auto; background: linear-gradient(120deg, color-mix(in srgb, var(--tone) 55%, #0F2740), #0F2740); }
+.feat__media .cover__mark, .feat__media .cover__cat { display: none; }
+.feat__shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,28,46,.85) 0%, rgba(10,28,46,.45) 34%, rgba(10,28,46,0) 62%); }
+.feat__text { position: absolute; left: clamp(1rem, 3vw, 2rem); right: clamp(3.5rem, 8vw, 5rem); bottom: clamp(.9rem, 2.5vw, 1.5rem); color: #fff; display: grid; justify-items: start; gap: .3rem; }
+.feat__meta { font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #D6E2F3; }
+.feat__text h3 { font-size: clamp(1.15rem, 2.4vw, 1.7rem); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; max-width: 32ch; }
+.feat__link { color: inherit; text-decoration: none; }
+.feat__link::after { content: ''; position: absolute; inset: 0; } /* whole slide is clickable */
+.feat__link:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.feat__text p { margin: 0; font-size: .88rem; color: #DCE6F4; }
+.feat__cta { display: inline-flex; align-items: center; gap: 4px; margin-top: .35rem; padding: .35rem .85rem; border-radius: 999px; background: #fff; color: #122D46; font-size: .8rem; font-weight: 600; }
+.feat__nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); color: #122D46; box-shadow: 0 2px 8px rgba(10,28,46,.25); cursor: pointer; transition: transform 150ms, background 150ms; }
+.feat__nav:hover { background: #fff; transform: translateY(-50%) scale(1.05); }
+.feat__nav--prev { left: 12px; } .feat__nav--next { right: 12px; }
+.feat__dots { display: flex; justify-content: center; gap: 6px; }
+.feat__dots button { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 999px; background: #CBD5E1; cursor: pointer; transition: width 250ms ease, background 250ms ease; }
+.feat__dots button.is-active { width: 22px; background: #122D46; }
+@media (max-width: 900px) { .feat__slide { max-height: 320px; } }
+@media (max-width: 600px) { .feat__slide { aspect-ratio: 4 / 3; max-height: none; } .feat__nav { width: 32px; height: 32px; } .feat__nav--prev { left: 8px; } .feat__nav--next { right: 8px; } .feat__text { right: 1rem; } }
+
+/* Search row and category pills */
+.filters { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: var(--space-3); }
+.filters__search, .filters select { height: 44px; padding-block: 0; width: 100%; min-width: 0; }
+.chips { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.chip { height: 34px; padding: 0 .9rem; }
+.chip.is-active { background: #122D46; border-color: #122D46; color: #fff; }
+@media (max-width: 640px) {
+  .filters { grid-template-columns: 1fr; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--space-6) * -1); padding-inline: var(--space-6); }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; }
+}
+@media (max-width: 600px) {
+  .feat__nav { top: 10px; transform: none; }
+  .feat__nav:hover { transform: none; }
+  .feat__nav--prev { left: auto; right: 48px; }
+  .feat__nav--next { right: 10px; }
+}

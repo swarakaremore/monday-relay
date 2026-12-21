@@ -1,0 +1,91 @@
+/* ---------- Refinements: public nav, sidebar, carousel, home calendar ---------- */
+
+/* Public navigation: restrained active state */
+.site-header__nav { gap: var(--space-1); }
+.site-header__link { position: relative; padding: .4rem .8rem; border-radius: 999px; transition: background 180ms ease, color 180ms ease; }
+.site-header__link:hover { background: rgba(18,45,70,.05); }
+.site-header__link.is-active { background: #E7EFFB; color: #122D46; font-weight: 600; }
+
+/* Sidebar */
+.ws__side { gap: 0; padding: var(--space-4) var(--space-3) var(--space-3); }
+.ws__brand { padding: .25rem var(--space-3) var(--space-5, 1.25rem); }
+.ws__nav { gap: 2px; }
+.ws__link, .ws__sublink, .ws__clubrow { position: relative; min-height: 38px; font-size: .875rem; font-weight: 500; color: #A9BAD0; transition: background 150ms ease, color 150ms ease; }
+.ws__link { padding: 0 var(--space-3); gap: .75rem; }
+.ws__link svg, .ws__sublink svg { width: 18px; height: 18px; flex: none; opacity: .9; stroke-width: 1.6; }
+.ws__link:hover, .ws__sublink:hover, .ws__clubrow:hover { background: rgba(255,255,255,.06); color: #fff; }
+.ws__link.is-active, .ws__sublink.is-active { background: rgba(120,160,225,.2); color: #fff; }
+.ws__link.is-active::before, .ws__sublink.is-active::before { content: ''; position: absolute; left: -12px; top: 9px; bottom: 9px; width: 3px; border-radius: 0 3px 3px 0; background: #8FB0E8; }
+.ws__sublink::before { left: -13px !important; }
+
+/* Global nav vs club nav */
+.ws__nav[aria-label="Your clubs"] { margin-top: var(--space-5, 1.25rem); padding-top: var(--space-4); border-top: 1px solid rgba(255,255,255,.09); }
+.ws__section { padding: 0 var(--space-3) var(--space-2); font-size: .68rem; font-weight: 600; letter-spacing: .1em; color: #7F93AD; opacity: 1; }
+
+/* Club selector: a row inside the sidebar, not an outlined button */
+.ws__clubgroup { border-radius: 10px; transition: background 150ms ease; }
+.ws__clubgroup.is-open { background: rgba(255,255,255,.045); padding-bottom: var(--space-2); }
+.ws__clubrow { padding: 0 var(--space-3); gap: .7rem; min-height: 44px; font-weight: 600; color: #D5E0EE; }
+.ws__clubrow .avatar--sm { width: 26px; height: 26px; border-radius: 7px; font-size: .62rem; }
+.ws__role { border: 0; padding: 0; font-size: .7rem; font-weight: 500; color: #7F93AD; opacity: 1; letter-spacing: .02em; }
+.ws__pages { margin: 2px 0 0 calc(var(--space-3) + 12px); padding-left: var(--space-3); border-left: 1px solid rgba(255,255,255,.12); gap: 1px; }
+.ws__sublink { padding: 0 var(--space-3); min-height: 34px; gap: .7rem; font-size: .84rem; }
+
+/* Profile anchored at the bottom */
+.ws__foot { margin-top: auto; padding-top: var(--space-3); border-top: 1px solid rgba(255,255,255,.09); }
+.account { padding: .5rem var(--space-2); }
+.account__text strong { font-weight: 600; }
+
+/* Home dashboard: narrower side column, taller and calmer calendar */
+.dash__grid { grid-template-columns: minmax(0, 1fr) 316px; }
+@media (max-width: 1100px) { .dash__grid { grid-template-columns: 1fr; } .dash__side { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dash__side > :first-child { grid-row: span 2; } }
+@media (max-width: 720px) { .dash__side { grid-template-columns: 1fr; } .dash__side > :first-child { grid-row: auto; } }
+.ccal { padding: var(--space-1) 0 var(--space-3); }
+.ccal__head h3 { font-size: .95rem; }
+.ccal__grid { gap: 4px 2px; margin: var(--space-3) 0 var(--space-4); }
+.ccal__dow { font-size: .66rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; padding-bottom: 4px; }
+.ccal__day { height: 42px; gap: 3px; font-size: .8rem; border: 1px solid transparent; border-radius: 8px; transition: background 150ms, border-color 150ms; }
+.ccal__dots { height: 5px; }
+.ccal__dots i { width: 5px; height: 5px; }
+.ccal__day.is-today { background: rgba(47,92,158,.1); border-color: rgba(47,92,158,.3); color: #122D46; font-weight: 700; box-shadow: none; }
+.ccal__day.is-selected { background: var(--surface); border-color: #122D46; color: #122D46; font-weight: 700; box-shadow: 0 0 0 1px #122D46; }
+.ccal__day.is-selected.is-today { background: rgba(47,92,158,.1); }
+.ccal__day.is-selected .ccal__dots i { box-shadow: none; }
+.ccal__day-list { min-height: 92px; }
+.ws__sublink, .ws__link { align-items: center; }
+
+/* ---------- Club cover (Club Home) ---------- */
+.clubcover { aspect-ratio: 16 / 5; max-height: 260px; width: 100%; border-radius: 12px; overflow: hidden; border: 1px solid var(--color-line); background: var(--color-surface); }
+.clubcover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.clubcover__fallback { position: relative; height: 100%; display: flex; align-items: flex-end; padding: 1.25rem 1.5rem; overflow: hidden;
+  background: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--tone) 18%, transparent) 1px, transparent 0) 0 0 / 16px 16px,
+              linear-gradient(120deg, color-mix(in srgb, var(--tone) 16%, white), color-mix(in srgb, var(--tone) 5%, white)); }
+.clubcover__fallback b { position: absolute; right: 2rem; bottom: -1.5rem; font-size: clamp(6rem, 16vw, 11rem); line-height: 1; font-weight: 800; letter-spacing: -.04em; color: color-mix(in srgb, var(--tone) 22%, transparent); }
+.clubcover__fallback span { position: relative; font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--tone) 70%, #122D46); }
+
+/* ---------- Collapsible sidebar (desktop rail) ---------- */
+.ws__brand { display: flex; align-items: center; justify-content: space-between; }
+.ws__collapse { margin-left: auto; width: 32px; height: 32px; border-radius: 8px; color: #8EA2BC; }
+.ws__collapse:hover { background: rgba(255,255,255,.08); color: #fff; }
+.ws { transition: grid-template-columns 220ms ease; }
+.ws__side { overflow: visible; }
+[data-tip] { position: relative; }
+@media (min-width: 901px) {
+  .ws--collapsed { grid-template-columns: 68px minmax(0, 1fr); }
+  .ws--collapsed .ws__side { padding-left: 10px; padding-right: 10px; align-items: stretch; }
+  .ws--collapsed .ws__brand { flex-direction: column; gap: var(--space-3); padding: .25rem 0 var(--space-4); }
+  .ws--collapsed .ws__brand .logo { justify-content: center; }
+  .ws--collapsed .ws__collapse { margin: 0; }
+  .ws--collapsed .ws__label, .ws--collapsed .ws__section, .ws--collapsed .account__text, .ws--collapsed .account > svg, .ws--collapsed .ws__empty { display: none; }
+  .ws--collapsed .ws__link, .ws--collapsed .ws__sublink, .ws--collapsed .ws__clubrow { justify-content: center; padding: 0; }
+  .ws--collapsed .ws__link.is-active::before, .ws--collapsed .ws__sublink.is-active::before { left: -10px; }
+  .ws--collapsed .ws__sublink::before { left: -10px !important; }
+  .ws--collapsed .ws__nav[aria-label="Your clubs"] { margin-top: var(--space-3); padding-top: var(--space-3); }
+  .ws--collapsed .ws__clubgroup.is-open { padding: 2px 0 var(--space-2); }
+  .ws--collapsed .ws__pages { margin: 2px 0 0; padding: 0; border-left: 0; }
+  .ws--collapsed .account { justify-content: center; padding: .5rem 0; }
+  .ws--collapsed .ws__foot .pop__panel--up { left: 0; width: 220px; }
+  .ws--collapsed [data-tip]:hover::after, .ws--collapsed [data-tip]:focus-visible::after { content: attr(data-tip); position: absolute; left: calc(100% + 12px); top: 50%; transform: translateY(-50%); z-index: 60; white-space: nowrap; padding: .3rem .6rem; border-radius: 6px; background: #0B1D2E; color: #fff; font-size: .78rem; font-weight: 500; box-shadow: 0 4px 14px rgba(0,0,0,.25); pointer-events: none; }
+}
+@media (max-width: 900px) { .ws__collapse { display: none; } }
+@media (prefers-reduced-motion: reduce) { .ws { transition: none; } }

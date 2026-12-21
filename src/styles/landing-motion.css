@@ -1,0 +1,58 @@
+/* ---------- Landing hero motion ----------
+   Pure CSS, transform/opacity only (plus two tiny registered custom properties for the outline and gradient).
+   Nothing waits on JavaScript and nothing blocks the buttons: the hero is readable and clickable from the first frame.
+   Under prefers-reduced-motion every animation is removed and the hero simply shows its finished state. */
+@property --reveal { syntax: '<angle>'; inherits: false; initial-value: 360deg; }
+@property --gx { syntax: '<percentage>'; inherits: false; initial-value: 40%; }
+@property --gy { syntax: '<percentage>'; inherits: false; initial-value: 40%; }
+
+.lp { --lp-ease: cubic-bezier(.22, .61, .36, 1); }
+
+/* 1. Headline: one line at a time, short and soft */
+.lp-hero h1 .lp-line { display: block; animation: lp-line 760ms var(--lp-ease) both; animation-delay: calc(90ms + var(--i, 0) * 110ms); }
+.lp-hero__copy > p { animation: lp-fade 700ms var(--lp-ease) 520ms both; }
+@keyframes lp-line { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes lp-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* 2. Background: the pale circle breathes and its gradient drifts; the thin outline draws itself in once */
+.lp-hero::before { background: radial-gradient(circle at var(--gx) var(--gy), var(--lp-wash2), rgba(231,239,251,0) 68%); animation: lp-orb 26s ease-in-out infinite alternate, lp-shift 18s ease-in-out infinite alternate; will-change: transform; }
+.lp-hero::after { -webkit-mask-image: conic-gradient(from 200deg, #000 var(--reveal), transparent calc(var(--reveal) + 1deg)); mask-image: conic-gradient(from 200deg, #000 var(--reveal), transparent calc(var(--reveal) + 1deg));
+  animation: lp-draw 2600ms cubic-bezier(.4, 0, .2, 1) 250ms both, lp-sway 40s ease-in-out 2.8s infinite alternate; }
+@keyframes lp-orb { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-1.5%, 2%, 0) scale(1.04); } }
+@keyframes lp-shift { from { --gx: 36%; --gy: 36%; } to { --gx: 58%; --gy: 52%; } }
+@keyframes lp-draw { from { --reveal: 0deg; } to { --reveal: 360deg; } }
+@keyframes lp-sway { from { transform: rotate(-14deg); } to { transform: rotate(-12deg) translate3d(0, 6px, 0); } }
+
+/* 3. Workspace preview: it assembles in order, then rests */
+.lp-preview { animation: lp-fade 600ms var(--lp-ease) 300ms both; }
+.lp-preview__bar i { animation: lp-fade 500ms var(--lp-ease) 450ms both; }
+.lp-preview__title { animation: lp-fade 500ms var(--lp-ease) 650ms both; }
+.lp-preview__title span { animation: lp-fade 500ms var(--lp-ease) 1000ms both; }
+.lp-preview li { position: relative; animation: lp-row 560ms var(--lp-ease) both; animation-delay: calc(800ms + var(--r, 0) * 180ms); }
+.lp-preview li b { animation: lp-fade 500ms var(--lp-ease) both; animation-delay: calc(900ms + var(--r, 0) * 180ms); }
+/* status label: arrives muted, settles into its status colour */
+.lp-preview li > span { animation: lp-status 700ms var(--lp-ease) both; animation-delay: calc(1100ms + var(--r, 0) * 180ms); }
+@keyframes lp-row { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes lp-status { from { opacity: 0; transform: translateX(6px); color: var(--lp-soft); } to { opacity: 1; transform: none; } }
+/* occasional, quiet: a soft tint passes over each row in turn (no data changes) */
+.lp-preview li::after { content: ''; position: absolute; inset: 2px -.5rem; border-radius: 8px; background: var(--lp-wash); opacity: 0; z-index: -1; pointer-events: none;
+  animation: lp-glance 21s ease-in-out infinite; animation-delay: calc(5s + var(--r, 0) * 7s); }
+.lp-preview ul { position: relative; z-index: 0; isolation: isolate; }
+@keyframes lp-glance { 0% { opacity: 0; } 5%, 11% { opacity: .9; } 16%, 100% { opacity: 0; } }
+/* week strip: cells in turn, indicators fill left to right */
+.lp-week div { animation: lp-row 520ms var(--lp-ease) both; animation-delay: calc(1500ms + var(--d, 0) * 90ms); }
+.lp-week i { transform-origin: left center; animation: lp-fill 900ms var(--lp-ease) both; animation-delay: calc(1900ms + var(--d, 0) * 220ms); }
+@keyframes lp-fill { from { transform: scaleX(0); opacity: .4; } to { transform: scaleX(1); opacity: 1; } }
+
+/* Phones: keep the entrance, drop the continuous background work */
+@media (max-width: 800px) {
+  .lp-hero::before { animation: none; will-change: auto; }
+  .lp-hero::after { animation: lp-draw 2000ms cubic-bezier(.4, 0, .2, 1) 250ms both; }
+}
+
+/* Dark mode: same motion; just soften the tint pass */
+:root[data-theme='dark'] .lp-preview li::after { background: rgba(111, 155, 242, .08); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-hero h1 .lp-line, .lp-hero__copy > p, .lp-hero::before, .lp-hero::after, .lp-preview, .lp-preview *, .lp-preview li::after, .lp-week * { animation: none !important; }
+}

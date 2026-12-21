@@ -1,0 +1,61 @@
+/* ---------- Motion ----------
+   One easing and three durations for the whole app. Movement is small (a few pixels, a few percent) and only
+   on opacity and transform, which keeps it smooth on phones. Nothing blocks interaction: elements are usable
+   while they animate. All of it is switched off under prefers-reduced-motion at the bottom. */
+:root { --ease: cubic-bezier(.22, .61, .36, 1); --t-fast: 140ms; --t-med: 220ms; --t-slow: 420ms; }
+
+@keyframes m-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes m-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes m-pop { from { opacity: 0; transform: translateY(-4px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes m-modal { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes m-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes m-spin { to { transform: rotate(360deg); } }
+@keyframes m-check { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
+
+/* Page and section transitions */
+.route { animation: m-rise var(--t-slow) var(--ease) both; }
+
+/* Cards: a slight lift on hover */
+.event-card, .club-card, .card, .ev-card, .board__card, .cb__card, .panel, .dpanel { transition: transform var(--t-med) var(--ease), box-shadow var(--t-med) var(--ease), border-color var(--t-med) var(--ease); }
+.event-card:hover, .club-card:hover, .card:hover, .ev-card:hover, .board__card:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(18, 45, 70, .09); }
+a.row, .rows .row { transition: background-color var(--t-fast) var(--ease); }
+
+/* Buttons: colour fades, a gentle press */
+.btn, .chip, .icon-btn, .seg button { transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), opacity var(--t-fast) var(--ease); }
+.btn:active:not(:disabled), .chip:active, .icon-btn:active { transform: scale(.97); }
+.btn--primary:hover:not(:disabled) { box-shadow: 0 4px 12px rgba(18, 45, 70, .18); }
+.ws__link { transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
+
+/* Dropdowns, popovers, dialogs */
+.pop__panel, .switcher__menu, .cal-filters__panel { animation: m-pop var(--t-med) var(--ease) both; transform-origin: top right; }
+.cal-modal, .imged__backdrop { animation: m-fade var(--t-med) var(--ease) both; }
+.cal-dialog, .imged { animation: m-modal var(--t-med) var(--ease) both; }
+.cal-sheet { animation: m-fade var(--t-med) var(--ease) both; }
+@media (max-width: 960px) { .cal-sheet { animation-name: m-rise; } }
+
+/* Progress bars and statistics */
+.progress > span, .bar > span, .pbar > span { transform-origin: left center; animation: m-bar 700ms var(--ease) both; }
+.stats > div, .statstrip > div { animation: m-rise var(--t-slow) var(--ease) both; }
+.stats > div:nth-child(2), .statstrip > div:nth-child(2) { animation-delay: 50ms; }
+.stats > div:nth-child(3), .statstrip > div:nth-child(3) { animation-delay: 100ms; }
+.stats > div:nth-child(4), .statstrip > div:nth-child(4) { animation-delay: 150ms; }
+
+/* Images: soft fade-in, also when a cover is replaced (the img is keyed on its source) */
+.img-fade { animation: m-fade var(--t-slow) var(--ease) both; }
+
+/* Event carousel: smooth sliding and a gentle settle on the active image */
+.feat__track { scroll-behavior: smooth; }
+.feat__slide img { transition: transform 900ms var(--ease); }
+.feat__slide:hover img { transform: scale(1.015); }
+
+/* Loading and success */
+.spinner { display: inline-block; width: 16px; height: 16px; margin-right: 8px; vertical-align: -3px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: m-spin 700ms linear infinite; opacity: .7; }
+.spinner--sm { width: 13px; height: 13px; vertical-align: -2px; }
+.imged__overlay { display: flex; align-items: center; justify-content: center; animation: m-fade var(--t-med) var(--ease) both; }
+.notice--ok, .notice--error { animation: m-check var(--t-med) var(--ease) both; }
+.calendar-day, .cal-ev { transition: filter var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+  .event-card:hover, .club-card:hover, .card:hover, .ev-card:hover, .board__card:hover, .btn:active { transform: none; }
+}
